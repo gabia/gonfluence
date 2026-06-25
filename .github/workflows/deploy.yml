@@ -40,10 +40,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Trigger Dokploy redeploy
+      - name: Notify build complete
         run: |
-          curl -sS -X POST \
-            -H "x-api-key: ${{ secrets.DOKPLOY_API_KEY }}" \
-            -H "content-type: application/json" \
-            --data '{"applicationId":"VwXq1uOGgaAu6B4T0N2za","title":"Deploy from GitHub Actions (${{ github.sha }})"}' \
-            "http://211.47.74.86:3000/api/application.deploy"
+          echo "✅ Image pushed: ghcr.io/gabia/gonfluence:latest"
+          echo "👉 Go to Dokploy and click Redeploy to apply the new image."
